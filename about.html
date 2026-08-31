@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About | Suzy Studio</title>
+    <style>
+        :root {
+            --bg: #0b1020;
+            --bg-soft: #121a2d;
+            --panel: rgba(18, 26, 45, 0.8);
+            --text: #edf3ff;
+            --muted: #b7c5e4;
+            --primary: #8b5cf6;
+            --primary-light: #a78bfa;
+            --accent: #34d399;
+            --shadow: rgba(8, 12, 25, 0.4);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: radial-gradient(circle at top, #1a2340 0%, var(--bg) 38%, #070d18 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(12px);
+            background: rgba(11, 16, 32, 0.6);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            box-shadow: 0 12px 30px rgba(139, 92, 246, 0.45);
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem 1.5rem;
+            border-radius: 999px;
+            font-weight: 700;
+            transition: transform 0.2s ease;
+            border: none;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            box-shadow: 0 18px 30px rgba(139, 92, 246, 0.38);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .hero {
+            padding: 78px 0 40px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.76rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--primary-light);
+            background: rgba(139, 92, 246, 0.12);
+            border: 1px solid rgba(139, 92, 246, 0.26);
+            padding: 0.5rem 0.8rem;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            margin: 0 0 18px;
+            font-size: clamp(2.6rem, 4vw, 4.2rem);
+            line-height: 1.05;
+            letter-spacing: -0.06em;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #d5c9ff 0%, #91f0d7 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .lead {
+            color: var(--muted);
+            font-size: 1.08rem;
+            max-width: 560px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .about-visual {
+            background: linear-gradient(180deg, rgba(27, 41, 68, 0.9), rgba(10, 15, 25, 0.9));
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 24px;
+            height: 420px;
+            position: relative;
+            box-shadow: 0 30px 80px var(--shadow);
+        }
+
+        .photo-box {
+            position: absolute;
+            inset: 22px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.6), rgba(52, 211, 153, 0.42));
+            border-radius: 22px;
+            overflow: hidden;
+        }
+
+        .photo-box::before,
+        .photo-box::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.25);
+        }
+
+        .photo-box::before {
+            width: 180px;
+            height: 180px;
+            right: 26px;
+            top: 24px;
+        }
+
+        .photo-box::after {
+            width: 110px;
+            height: 110px;
+            left: 30px;
+            bottom: 26px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .stat-box {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 1.9rem;
+            letter-spacing: -0.05em;
+        }
+
+        .stat-box span {
+            color: var(--muted);
+        }
+
+        .story,
+        .team,
+        .cta {
+            padding: 46px 0;
+        }
+
+        .section-header {
+            margin-bottom: 24px;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            letter-spacing: -0.05em;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+        }
+
+        .story-card,
+        .team-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 24px;
+        }
+
+        .story-card p,
+        .team-card p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .team-card {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .team-image {
+            height: 220px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.8), rgba(52, 211, 153, 0.45));
+            position: relative;
+        }
+
+        .team-image::before,
+        .team-image::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.19);
+        }
+
+        .team-image::before {
+            width: 120px;
+            height: 120px;
+            right: 18px;
+            top: 15px;
+        }
+
+        .team-image::after {
+            width: 90px;
+            height: 90px;
+            left: 24px;
+            bottom: 18px;
+        }
+
+        .team-body {
+            padding: 22px;
+        }
+
+        .team-body h3 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+        }
+
+        .role {
+            display: inline-block;
+            margin-bottom: 12px;
+            font-size: 0.76rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--primary-light);
+        }
+
+        .cta-panel {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(52, 211, 153, 0.12));
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 28px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cta-panel h3 {
+            margin: 0 0 6px;
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            letter-spacing: -0.05em;
+        }
+
+        .cta-panel p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .site-footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 0 50px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid,
+            .story-grid,
+            .team-grid,
+            .cta-panel {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .cta-panel { text-align: center; justify-items: center; }
+        }
+
+        @media (max-width: 680px) {
+            .nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 14px 0;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px 18px;
+            }
+
+            .nav-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav">
+            <a href="suzy.html" class="brand">
+                <span class="brand-mark">S</span>
+                Suzy Studio
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="suzy.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="suzy.html#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="suzy.html" class="btn btn-secondary">Back Home</a>
+                <a href="suzy.html#contact" class="btn btn-primary">Book a Call</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="eyebrow">About us</span>
+                    <h1>We turn <span class="highlight">big ideas</span> into meaningful digital experiences.</h1>
+                    <p class="lead">
+                        Suzy Studio helps businesses, founders, and creators build brands that feel premium, perform with clarity, and leave a lasting impression.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="services.html" class="btn btn-primary">Explore Services</a>
+                        <a href="suzy.html#work" class="btn btn-secondary">See Our Work</a>
+                    </div>
+                </div>
+
+                <div class="about-visual" aria-label="Studio illustration">
+                    <div class="photo-box"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our story</h2>
+                </div>
+
+                <div class="story-grid">
+                    <div class="story-card">
+                        <p>
+                            We started with a simple idea: great design should not only look beautiful, but also help people connect, trust, and act. Our studio brings together branding, design, and strategy to create memorable digital experiences.
+                        </p>
+                    </div>
+                    <div class="story-card">
+                        <p>
+                            From early-stage businesses to established brands, we partner with ambitious teams who want clarity, creativity, and growth. Every project is shaped around real goals, intentional storytelling, and user-first decisions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="stats">
+                <div class="stat-box">
+                    <strong>8+</strong>
+                    <span>Years building brands</span>
+                </div>
+                <div class="stat-box">
+                    <strong>120</strong>
+                    <span>Projects launched</span>
+                </div>
+                <div class="stat-box">
+                    <strong>96%</strong>
+                    <span>Client retention</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="team">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Meet the team</h2>
+                </div>
+
+                <div class="team-grid">
+                    <article class="team-card">
+                        <div class="team-image"></div>
+                        <div class="team-body">
+                            <span class="role">Creative Director</span>
+                            <h3>Suzy Carter</h3>
+                            <p>Shapes the visual language and strategic direction behind every experience we build.</p>
+                        </div>
+                    </article>
+
+                    <article class="team-card">
+                        <div class="team-image" style="background: linear-gradient(135deg, rgba(52,211,153,0.8), rgba(59,130,246,0.45));"></div>
+                        <div class="team-body">
+                            <span class="role">Brand Strategist</span>
+                            <h3>Amara Lee</h3>
+                            <p>Transforms ideas into positioning, messaging, and growth systems that feel authentic.</p>
+                        </div>
+                    </article>
+
+                    <article class="team-card">
+                        <div class="team-image" style="background: linear-gradient(135deg, rgba(251,146,60,0.8), rgba(244,114,182,0.5));"></div>
+                        <div class="team-body">
+                            <span class="role">UX Designer</span>
+                            <h3>Noah Brooks</h3>
+                            <p>Designs smooth, intuitive experiences that keep people engaged and moving forward.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="cta-panel">
+                    <div>
+                        <h3>Ready to build something meaningful?</h3>
+                        <p>We’d love to help your brand look sharper, feel clearer, and grow with confidence.</p>
+                    </div>
+                    <a href="suzy.html#contact" class="btn btn-primary">Start a Project</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">© 2026 Suzy Studio — Designed for ideas that deserve attention.</div>
+    </footer>
+</body>
+</html>
